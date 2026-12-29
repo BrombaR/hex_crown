@@ -1,0 +1,38 @@
+{
+ "id": "./",
+ "name": "Korona Heksów",
+ "short_name": "Korona Heksów",
+ "description": "Strategia turowa na heksach: cztery frakcje, zamki, mgła wojny i Korona.",
+ "lang": "pl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#0d0a08",
+ "theme_color": "#1b120a",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "ikony/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikony/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ikony/512-maska.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
