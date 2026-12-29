@@ -569,7 +569,7 @@
       <button type="button" class="stTog" id="crownTog" aria-pressed="true" title="Drugi sposób wygranej: utrzymanie Korony na środku planszy" style="left:1000px; width:172px;">Korona Heksów</button>
       <button type="button" class="stTog" id="eventTog" aria-pressed="true" title="Wybuch wulkanu, zaraza na bagnach, kupiec z najemnikami" style="left:1242px;">Wydarzenia</button>
       <button type="button" id="startGameBtn" onclick="nextStep()">Dalej</button>
-      <div id="stFoot">Korona Heksów • strategia turowa • v31</div>
+      <div id="stFoot">Korona Heksów • strategia turowa • v32</div>
     </div>
   </div>
   <div id="stExtra">
@@ -593,7 +593,7 @@
 <div id="sidebar">
   <div id="uiHead">
     <h1>Korona Heksów</h1>
-    <div class="sub">Strategia turowa • v31</div>
+    <div class="sub">Strategia turowa • v32</div>
   </div>
 
   <div id="mobMenu"><div id="mobMenuBox"><button id="menuClose" class="primary">Wróć do gry</button></div></div>
@@ -897,7 +897,7 @@ const FACTION_ORDER = ['human', 'elf', 'undead', 'demon'];
 // siła (atk), żywotność (hp), wytrzymałość/pancerz (def), zasięg (range), ruch (move)
 const UNIT_DEFS = {
   hellhound:  { name: 'Piekielny ogar', faction: 'demon', atk: 8,  hp: 22, def: 2, range: 1, move: 5, sprite: 'hellhound' },
-  succubus:   { name: 'Sukub kusznik',  faction: 'demon', atk: 10, hp: 22, def: 2, range: 2, move: 3, sprite: 'succubus' },
+  succubus:   { name: 'Sukub kusznik',  faction: 'demon', atk: 10, hp: 24, def: 2, range: 2, move: 3, sprite: 'succubus' },
   poludnica:  { name: 'Południca',      faction: 'demon', atk: 11, hp: 29, def: 5, range: 1, move: 4, sprite: 'poludnica' },
   demon_king: { name: 'Król demonów',   faction: 'demon', atk: 17, hp: 40, def: 6, range: 1, move: 4, sprite: 'demon_king' },
   knight:     { name: 'Rycerz',       faction: 'human',  atk: 8,  hp: 24, def: 4, range: 1, move: 3, sprite: 'knight' },
@@ -918,11 +918,13 @@ const UNIT_DEFS = {
 const SITE_INFO = {
   mine:   { name: 'Kopalnia', icon: '⛏️', text: () => `+${MINE_GOLD} złota co turę dla właściciela` },
   temple: { name: 'Świątynia', icon: '⛪', text: () => 'oddział, który spędzi na niej turę, na początku swojej następnej tury odzyskuje całe życie. Działa dla każdej frakcji' },
-  crown:  { name: 'Korona Heksów', icon: '👑', text: () => `kto utrzyma oddział w jej zamku (3 heksy na środku planszy) przez ${CROWN_TURNS} swoich tur z rzędu, wygrywa` }
+  crown:  { name: 'Korona Heksów', icon: '👑', text: () => `kto utrzyma oddział w jej zamku (3 heksy na środku planszy) przez ${crownTurns()} swoich tur z rzędu, wygrywa` }
 };
 const SITE_COUNT = { 8: { mine: 2, temple: 1 }, 18: { mine: 3, temple: 2 }, 36: { mine: 6, temple: 3 }, 72: { mine: 12, temple: 5 } };
 const MINE_GOLD = 5;
-const CROWN_TURNS = 6;
+// Im większa plansza, tym dłużej trzeba trzymać Koronę, żeby rywale zdążyli dojść
+const CROWN_LEN = { 36: 8, 72: 10 };
+const crownTurns = () => CROWN_LEN[boardSize] || 6;
 const CHARGE_BONUS = 2, CHARGE_DIST = 2;            // szarża kawalerii
 const ELF_FOREST = new Set(['broadleaf', 'conifer']); // elfy: +1 ruchu, gdy zaczynają w lesie
 const IGNITERS = new Set(['poludnica', 'demon_king']), IGNITE_RANGE = 2; // podpalenie pola zamiast ataku
@@ -1334,7 +1336,7 @@ function startNewGame() {
   zoom = TURN_ZOOM;
 
   const who = gameMode === 'hotseat' ? 'wszystkie frakcje prowadzą ludzie' : `gracze: ${[...humans].map(f => FACTIONS[f].name).join(', ')}; AI: ${{easy:'łatwy',medium:'średni',hard:'trudny',max:'maksymalny'}[difficulty]}`;
-  logMsg(`👑 Rozpoczęła się wojna o Koronę Heksów! ${crownSite() ? `Podbij wszystkie zamki albo utrzymaj Koronę na środku planszy przez ${CROWN_TURNS} swoich tur z rzędu.` : 'Podbij wszystkie zamki.'} Pełne zasady: przycisk „?” lub klawisz H. Tryb: ${who}.`);
+  logMsg(`👑 Rozpoczęła się wojna o Koronę Heksów! ${crownSite() ? `Podbij wszystkie zamki albo utrzymaj Koronę na środku planszy przez ${crownTurns()} swoich tur z rzędu.` : 'Podbij wszystkie zamki.'} Pełne zasady: przycisk „?” lub klawisz H. Tryb: ${who}.`);
   updateUI();
   scheduleAI();
 }
@@ -1797,7 +1799,7 @@ function captureCityIfPresent(unit) {
   if (site && site.type === 'crown' && site.holder !== unit.faction && !crownHeldByOther(site, unit.faction)) {
     site.holder = site.owner = unit.faction;
     site.count = 0;
-    logMsg(`👑 ${FACTIONS[unit.faction].name} zajmują Koronę Heksów! Do zwycięstwa: ${CROWN_TURNS} tur utrzymania.`);
+    logMsg(`👑 ${FACTIONS[unit.faction].name} zajmują Koronę Heksów! Do zwycięstwa: ${crownTurns()} tur utrzymania.`);
   } else if (site && site.type === 'mine' && site.owner !== unit.faction) {
     site.owner = unit.faction;
     logMsg(`${SITE_INFO[site.type].icon} ${FACTIONS[unit.faction].name} zajmują: ${SITE_INFO[site.type].name.toLowerCase()}.`, unit.faction, unit);
@@ -2121,9 +2123,9 @@ function endTurn(fromAI) {
   if (crew && !crownHeldByOther(crown, fId)) {
     if (crown.holder !== fId) { crown.holder = crown.owner = fId; crown.count = 0; }
     crown.count++;
-    logMsg(`👑 ${name} utrzymują Koronę: ${crown.count}/${CROWN_TURNS}.`);
-    if (crown.count >= CROWN_TURNS) return finishGame(fId, 'crown');
-    if (crown.count >= CROWN_TURNS - 2) toast(`👑 ${name} utrzymują Koronę: ${crown.count}/${CROWN_TURNS}!`);
+    logMsg(`👑 ${name} utrzymują Koronę: ${crown.count}/${crownTurns()}.`);
+    if (crown.count >= crownTurns()) return finishGame(fId, 'crown');
+    if (crown.count >= crownTurns() - 2) toast(`👑 ${name} utrzymują Koronę: ${crown.count}/${crownTurns()}!`);
   } else if (crown && crown.holder === fId) {
     crown.holder = crown.owner = null;
     crown.count = 0;
@@ -2208,7 +2210,7 @@ function updateUI() {
   const goldEl = document.getElementById('goldCounter');
   if (goldEl) goldEl.textContent = `Złoto: ${fogOn && isAI(activeFId) ? '?' : gold[activeFId] || 0}`;
   const crown = crownSite(), ci = document.getElementById('crownInfo');
-  ci.textContent = crown && crown.holder ? `👑 ${crown.count}/${CROWN_TURNS}` : '';
+  ci.textContent = crown && crown.holder ? `👑 ${crown.count}/${crownTurns()}` : '';
   if (crown && crown.holder) { ci.style.color = `var(--${crown.holder}-ink)`; ci.title = `Koronę trzymają: ${FACTIONS[crown.holder].name}`; }
   renderLog();
   queueAutosave();
@@ -2291,7 +2293,7 @@ function updateUI() {
     const site = getSiteAt(t.q, t.r), fire = getFireAt(t.q, t.r);
     const rules = [who && `${FACTIONS[who].name}: +${TERRAIN_ATK_BONUS} do ataku`, TERRAIN_DEF[t.terrain] && `Atakowany oddział: ${signed(TERRAIN_DEF[t.terrain])} do obrony`, ELF_FOREST.has(t.terrain) && 'Elfy: +1 ruchu na starcie tury'].filter(Boolean);
     sel.innerHTML = `<div class="parch"><strong class="big">${TERRAINS[t.terrain].name}</strong><hr><div>${rules.join('<br>') || 'Bez bonusów'}</div>`
-      + (site ? `<hr><div><strong>${SITE_INFO[site.type].icon} ${SITE_INFO[site.type].name}</strong>: ${SITE_INFO[site.type].text()}.${site.type === 'temple' ? '' : `<br>Właściciel: ${site.owner ? `<strong style="color:var(--${site.owner}-ink)">${FACTIONS[site.owner].name}</strong>${site.type === 'crown' ? ` (${site.count}/${CROWN_TURNS})` : ''}` : 'nikt'}`}</div>` : '')
+      + (site ? `<hr><div><strong>${SITE_INFO[site.type].icon} ${SITE_INFO[site.type].name}</strong>: ${SITE_INFO[site.type].text()}.${site.type === 'temple' ? '' : `<br>Właściciel: ${site.owner ? `<strong style="color:var(--${site.owner}-ink)">${FACTIONS[site.owner].name}</strong>${site.type === 'crown' ? ` (${site.count}/${crownTurns()})` : ''}` : 'nikt'}`}</div>` : '')
       + (fire ? `<div class="hl">🔥 Pole płonie jeszcze ${fire.days === 1 ? '1 dzień' : Math.min(fire.days, FIRE_DAYS) + ' dni'}: -${FIRE_DMG} HP</div>` : '')
       + (f && (viewerSees(t.q, t.r) || f.owner === viewer()) ? `<div>🧱 Fortyfikacja (<span style="color:var(--${f.owner}-ink)">${FACTIONS[f.owner].name}</span>): +${FORT_DEF} do obrony</div>` : '')
       + (tw && (viewerSees(t.q, t.r) || tw.owner === viewer()) ? `<div>🗼 Wieża obserwacyjna (<span style="color:var(--${tw.owner}-ink)">${FACTIONS[tw.owner].name}</span>): +${TOWER_DEF} do obrony, odsłania heksy wokół</div>` : '') + '</div>';
@@ -3424,7 +3426,7 @@ function openRules() {
     return `<tr><td><strong style="color:var(--${f}-ink)">${d.name}</strong></td><td class="n">${d.atk}</td><td class="n">${d.hp}</td><td class="n">${d.def}</td><td class="n">${d.range}</td><td class="n">${Math.max(1, Math.round(d.move * MOVE_SCALE))}</td><td class="n">${UNIT_COSTS_MAP[t]}</td><td class="n">${i + 1}</td><td>${ABILITIES[t] || ''}</td></tr>`;
   }).join('')).join('');
   const parts = [
-    ['Cel gry', `<ul><li><strong>Podbój:</strong> zostań jedyną frakcją z zamkiem.</li><li><strong>👑 Korona Heksów (opcja przy starcie):</strong> ${SITE_INFO.crown.text()}. Liczy się początek Twojej tury z oddziałem na dowolnym z 3 pól zamku Korony. Rywal przejmie ją dopiero, gdy nie zostanie tam żaden Twój oddział.</li><li>Frakcja bez zamku nie wykonuje już tur.</li></ul>`],
+    ['Cel gry', `<ul><li><strong>Podbój:</strong> zostań jedyną frakcją z zamkiem.</li><li><strong>👑 Korona Heksów (opcja przy starcie):</strong> ${SITE_INFO.crown.text()}. Liczy się początek Twojej tury z oddziałem na dowolnym z 3 pól zamku Korony. Rywal przejmie ją dopiero, gdy nie zostanie tam żaden Twój oddział.</li><li>Czas utrzymania Korony zależy od planszy: 6 tur na małej i średniej, ${CROWN_LEN[36]} na dużej, ${CROWN_LEN[72]} na maksymalnej.</li><li>Frakcja bez zamku nie wykonuje już tur.</li></ul>`],
     ['Walka', `<ul><li><strong>Obrażenia</strong> = atak + k10 (1–10) − obrona, najmniej 2. Najedź kursorem na wroga, żeby zobaczyć prognozę.</li><li><strong>Kontratak:</strong> niepokonany oddział oddaje: 60% ataku + połowa k10 − obrona, najmniej 1.</li><li><strong>🏹 Strzelcy</strong> (zasięg 2): z odległości 2 pól nie dostają kontrataku, chyba że strzelają do innego strzelca. W zwarciu, pole w pole, dostają go zawsze.</li><li>Po pokonaniu wroga oddział walczący wręcz wchodzi na jego pole.</li><li><strong>Okopanie (E):</strong> zamiast ruchu i ataku +${FORTIFY_BONUS} do obrony do następnej tury i +5 HP.</li><li><strong>Weterani:</strong> za każdą przeżytą walkę 1 punkt. ${RANK_XP[0]} punkty: ★ +1 do ataku i obrony, ${RANK_XP[1]} punktów: ★★ razem +2.</li><li><strong>Cofnij ruch (Z):</strong> dopóki oddział nie zaatakował i ruch nie odkrył wroga we mgle.</li></ul>`],
     ['Tereny', `<table>${terr}</table>`],
     ['Miejsca i dochód', `<ul><li><strong>🏰 Zamek:</strong> +${GOLD_PER_CITY} złota co turę, produkuje oddziały.</li><li><strong>${SITE_INFO.mine.icon} Kopalnia:</strong> ${SITE_INFO.mine.text()}. Wystarczy wejść na pole, potem można odejść.</li><li><strong>${SITE_INFO.temple.icon} Świątynia:</strong> ${SITE_INFO.temple.text()}.</li><li>Na tych miejscach nie można budować.</li></ul>`],
@@ -3457,7 +3459,7 @@ function finishGame(winner, reason) {
   img.style.display = token && token.src ? 'block' : 'none';
   if (token) { img.src = token.src; img.alt = FACTIONS[shown].name; }
   document.getElementById('winnerText').textContent = lost ? 'Porażka' : humans.size > 1 ? `Zwyciężają ${W.name}` : 'Zwycięstwo!';
-  document.getElementById('winnerSub').textContent = reason === 'crown' ? `${W.name} utrzymali Koronę Heksów przez ${CROWN_TURNS} tur i wygrywają w dniu ${day}.`
+  document.getElementById('winnerSub').textContent = reason === 'crown' ? `${W.name} utrzymali Koronę Heksów przez ${crownTurns()} tur i wygrywają w dniu ${day}.`
     : lost ? `Wszystkie zamki graczy padły w dniu ${day}.` : `${W.name}: ostatnia frakcja z zamkiem, dzień ${day}.`;
   document.getElementById('endTable').innerHTML = '<tr><th>Frakcja</th><th>Pokonani</th><th>Straty</th><th>Obrażenia</th><th>Zdobyte zamki</th><th>Zwerbowani</th><th>Złoto</th></tr>'
     + FACTION_ORDER.map(f => { const x = stats[f]; return `<tr><td style="color:var(--${f}-ink)">${FACTIONS[f].name}${f === winner ? ' 👑' : ''}</td><td>${x.kills}</td><td>${x.losses}</td><td>${x.dmg}</td><td>${x.castles}</td><td>${x.recruits}</td><td>${x.gold}</td></tr>`; }).join('');
