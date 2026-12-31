@@ -563,13 +563,13 @@
         <button type="button" class="faction-card" data-faction="demon" onclick="selectStartFaction('demon')" style="left:1089px; top:858px; height:244px; --c:#ff5a4a; --t:#ff9a6b;">
           <img id="startImgDemon" alt="" />
           <span class="fname">Demony</span>
-          <span class="fdesc"><span class="fx">Agresywny styl gry<br>Reprezentant: Król demonów<br></span>Wulkany: +2 do ataku<br>Podpalają pola</span>
+          <span class="fdesc"><span class="fx">Agresywny styl gry<br>Reprezentant: Król demonów<br></span>Wulkany: +2 do ataku<br>Ogień zostawia wulkan</span>
         </button>
       <button type="button" class="stTog" id="fogTog" aria-pressed="true" title="Wrogie oddziały widać tylko w pobliżu Twoich oddziałów i zamków" style="left:790px;">Mgła wojny</button>
       <button type="button" class="stTog" id="crownTog" aria-pressed="true" title="Drugi sposób wygranej: utrzymanie Korony na środku planszy" style="left:1000px; width:172px;">Korona Heksów</button>
       <button type="button" class="stTog" id="eventTog" aria-pressed="true" title="Wybuch wulkanu, zaraza na bagnach, kupiec z najemnikami" style="left:1242px;">Wydarzenia</button>
       <button type="button" id="startGameBtn" onclick="nextStep()">Dalej</button>
-      <div id="stFoot">Korona Heksów • strategia turowa • v41</div>
+      <div id="stFoot">Korona Heksów • strategia turowa • v45</div>
     </div>
   </div>
   <div id="stExtra">
@@ -593,7 +593,7 @@
 <div id="sidebar">
   <div id="uiHead">
     <h1>Korona Heksów</h1>
-    <div class="sub">Strategia turowa • v41</div>
+    <div class="sub">Strategia turowa • v45</div>
   </div>
 
   <div id="mobMenu"><div id="mobMenuBox"><button id="menuClose" class="primary">Wróć do gry</button></div></div>
@@ -921,10 +921,10 @@ const FACTIONS = {
   demon:  { id: 'demon',  name: 'Demony',    color: '#ef4444', bg: 'rgba(239,68,68,0.26)',  tint: 'rgba(239,68,68,0.38)', units: ['hellhound', 'succubus', 'poludnica', 'demon_king', 'demon_engineer'] }
 };
 const UNIT_COSTS_MAP = {
-  knight: 30, human_archer: 40, cavalry: 60, paladin: 120,
-  elf_scout: 20, elf_archer: 30, elf_knight: 60, dark_elf: 120,
-  skeleton: 30, lich_archer: 45, zombie: 60, vampire: 120,
-  hellhound: 30, succubus: 45, poludnica: 60, demon_king: 120,
+  knight: 30, human_archer: 35, cavalry: 65, paladin: 120,
+  elf_scout: 20, elf_archer: 35, elf_knight: 60, dark_elf: 120,
+  skeleton: 30, lich_archer: 40, zombie: 60, vampire: 120,
+  hellhound: 30, succubus: 40, poludnica: 60, demon_king: 120,
   human_engineer: 60, elf_engineer: 60, undead_engineer: 60, demon_engineer: 60
 };
 // Czas produkcji w turach: inżynier zawsze 1, pozostali według siły
@@ -937,19 +937,19 @@ const FACTION_ORDER = ['human', 'elf', 'undead', 'demon'];
 const UNIT_DEFS = {
   hellhound:  { name: 'Piekielny ogar', faction: 'demon', atk: 8,  hp: 22, def: 2, range: 1, move: 5, sprite: 'hellhound' },
   succubus:   { name: 'Sukub kusznik',  faction: 'demon', atk: 10, hp: 24, def: 2, range: 2, move: 3, sprite: 'succubus' },
-  poludnica:  { name: 'Południca',      faction: 'demon', atk: 11, hp: 29, def: 5, range: 1, move: 4, sprite: 'poludnica' },
+  poludnica:  { name: 'Południca',      faction: 'demon', atk: 11, hp: 32, def: 5, range: 1, move: 4, sprite: 'poludnica' },
   demon_king: { name: 'Król demonów',   faction: 'demon', atk: 17, hp: 40, def: 6, range: 1, move: 4, sprite: 'demon_king' },
-  knight:     { name: 'Rycerz',       faction: 'human',  atk: 8,  hp: 24, def: 4, range: 1, move: 3, sprite: 'knight' },
+  knight:     { name: 'Rycerz',       faction: 'human',  atk: 8,  hp: 27, def: 4, range: 1, move: 3, sprite: 'knight' },
   cavalry:    { name: 'Kawalerzysta', faction: 'human',  atk: 11, hp: 30, def: 5, range: 1, move: 5, sprite: 'cavalry' },
   paladin:    { name: 'Paladyn',      faction: 'human',  atk: 15, hp: 40, def: 7, range: 1, move: 4, sprite: 'paladin' },
-  elf_archer: { name: 'Elf łucznik',  faction: 'elf',    atk: 9,  hp: 20, def: 2, range: 2, move: 4, sprite: 'elf_archer' },
-  elf_knight: { name: 'Elf rycerz',   faction: 'elf',    atk: 12, hp: 28, def: 5, range: 1, move: 4, sprite: 'elf_knight' },
+  elf_archer: { name: 'Elf łucznik',  faction: 'elf',    atk: 9,  hp: 18, def: 2, range: 2, move: 4, sprite: 'elf_archer' },
+  elf_knight: { name: 'Elf rycerz',   faction: 'elf',    atk: 12, hp: 31, def: 5, range: 1, move: 4, sprite: 'elf_knight' },
   dark_elf:   { name: 'Mroczny elf',  faction: 'elf',    atk: 15, hp: 34, def: 5, range: 1, move: 5, sprite: 'dark_elf' },
   skeleton:   { name: 'Szkielet',     faction: 'undead', atk: 7,  hp: 20, def: 2, range: 1, move: 3, sprite: 'skeleton' },
   zombie:     { name: 'Zombi',        faction: 'undead', atk: 11, hp: 32, def: 4, range: 1, move: 3, sprite: 'zombie' },
   vampire:      { name: 'Wampir',       faction: 'undead', atk: 17, hp: 38, def: 6, range: 1, move: 5, sprite: 'vampire' },
-  human_archer: { name: 'Łucznik',      faction: 'human',  atk: 8,  hp: 18, def: 2, range: 2, move: 3, sprite: 'human_archer' },
-  lich_archer:  { name: 'Licz łucznik', faction: 'undead', atk: 9,  hp: 17, def: 2, range: 2, move: 3, sprite: 'lich_archer' },
+  human_archer: { name: 'Łucznik',      faction: 'human',  atk: 9,  hp: 21, def: 2, range: 2, move: 3, sprite: 'human_archer' },
+  lich_archer:  { name: 'Licz łucznik', faction: 'undead', atk: 9,  hp: 20, def: 2, range: 2, move: 3, sprite: 'lich_archer' },
   elf_scout:    { name: 'Elf zwiadowca',faction: 'elf',    atk: 6,  hp: 12, def: 1, range: 2, move: 6, sprite: 'elf_scout' }
 };
 // Inżynier: prawie nie walczy, ale tylko on buduje zamki, fortyfikacje i wieże
@@ -970,7 +970,7 @@ const crownHexes = () => (((crownSite() || {}).area || [0, 0, 0, 0, 0, 0, 0]).le
 const SITE_COUNT = { 8: { mine: 2, temple: 1 }, 18: { mine: 3, temple: 2 }, 36: { mine: 6, temple: 3 }, 72: { mine: 12, temple: 5 } };
 const MINE_GOLD = 10;
 // Im większa plansza, tym dłużej trzeba trzymać Koronę, żeby rywale zdążyli dojść
-const CROWN_LEN = { 36: 8, 72: 10 };
+const CROWN_LEN = { 8: 8, 18: 8, 36: 8, 72: 10 };
 const crownTurns = () => CROWN_LEN[boardSize] || 6;
 const CHARGE_BONUS = 2, CHARGE_DIST = 2;            // szarża kawalerii
 const ELF_FOREST = new Set(['broadleaf', 'conifer']); // elfy: +1 ruchu, gdy zaczynają w lesie
@@ -981,7 +981,7 @@ const VISION = 1;                                     // własne zamki i kopalni
 const EVENT_CHANCE = 0.3, EVENT_FROM_DAY = 3, ERUPTION_DMG = 5, PLAGUE_DMG = 4, MERC_TIER = 2, MERC_PRICE = 0.6;
 const ABILITIES = {
   cavalry: `🐎 Szarża: +${CHARGE_BONUS} do ataku po przejściu co najmniej ${CHARGE_DIST} pól`,
-  lich_archer: '💀 Pokonany oddział zamienia w szkielet',
+  lich_archer: '💀 Oddział pokonany w walce z sąsiedniego pola zamienia w szkielet (z 2 pól nie)',
   hellhound: `🔥 Zamiast ataku podpala pole do ${IGNITE_RANGE} pól`, succubus: `🔥 Zamiast ataku podpala pole do ${IGNITE_RANGE} pól`,
   poludnica: `🔥 Zamiast ataku podpala pole do ${IGNITE_RANGE} pól`, demon_king: `🔥 Podpala pole zaatakowanego albo, zamiast ataku, dowolne do ${IGNITE_RANGE} pól`,
   elf_scout: '🏹 Strzela z łuku na 2 pola<br>🌲 +1 ruchu, gdy zaczyna turę w lesie; ukrywa się w lesie we mgle', elf_archer: '🌲 +1 ruchu, gdy zaczyna turę w lesie; ukrywa się w lesie we mgle',
@@ -990,7 +990,8 @@ const ABILITIES = {
 for (const t of ENGINEERS) ABILITIES[t] = '🔨 Tylko on buduje zamki, fortyfikacje i wieże. Po zbudowaniu zamku łączy się z jego załogą';
 ABILITIES.elf_engineer += '<br>🌲 W lesie stawia wieżę i fortyfikację w 1 turę. +1 ruchu, gdy zaczyna turę w lesie';
 let sites = [];        // { q, r, type, owner } ; korona ma też holder i count
-let fires = [];        // { q, r, days }
+let fires = [];        // { q, r, days, demon }: demon = pole podpalone przez Demony, po wygaśnięciu staje się wulkanem
+let lava = new Set();  // "q,r" pól zamienionych w wulkan
 let fogOn = true, eventsOn = true, startFog = true, startEvents = true, startCrown = true; // start*: wybór na ekranie startowym
 let merchant = { day: 0, used: [] };
 let stats = {}, history = [], topKiller = null, logEntries = [], lastHuman = 'human', passPending = false;
@@ -1381,6 +1382,7 @@ function startNewGame() {
   logEntries = [];
   sites = [];
   fires = [];
+  lava = new Set();
   fogOn = startFog;
   eventsOn = startEvents;
   merchant = { day: 0, used: [] };
@@ -1816,9 +1818,10 @@ function drawBattleDamage(g, results, humanRight) {
   });
 }
 
-// Licz łucznik zamienia pokonany oddział w szkielet, który staje po stronie Ożywieńców
+// Licz łucznik zamienia oddział pokonany z sąsiedniego pola w szkielet, który staje po stronie Ożywieńców
+const RAISE_RANGE = 1;
 function raiseSkeleton(killer, dead) {
-  if (killer.type !== 'lich_archer' || getUnitAt(dead.q, dead.r) || shieldedFor(killer.faction, dead.q, dead.r)) return;
+  if (killer.type !== 'lich_archer' || hexDist(killer.q, killer.r, dead.q, dead.r) > RAISE_RANGE || getUnitAt(dead.q, dead.r) || shieldedFor(killer.faction, dead.q, dead.r)) return;
   const sk = spawnUnit('skeleton', killer.faction, dead.q, dead.r);
   sk.moved = sk.attacked = true; // działa od następnej tury
   logMsg(`💀 ${UNIT_DEFS[killer.type].name} zamienia pokonany oddział (${UNIT_DEFS[dead.type].name}) w szkielet!`, [killer.faction, dead.faction], dead);
@@ -1926,7 +1929,7 @@ function igniteHex(q, r, byDemons = false) {
   const f = getFireAt(q, r);
   // Demony grają ostatnie w dniu, a dni odlicza świt: dodatkowy dzień daje pełne 2 tury ognia każdej frakcji
   const days = FIRE_DAYS + (byDemons ? 1 : 0);
-  if (f) f.days = Math.max(f.days, days); else fires.push({ q, r, days });
+  if (f) { f.days = Math.max(f.days, days); f.demon = f.demon || byDemons; } else fires.push({ q, r, days, demon: byDemons });
 }
 
 // Wejście na pole: zdobycie fortyfikacji i zamku
@@ -2023,13 +2026,18 @@ function advanceProduction(fId) {
 }
 
 // Jak często AI Ożywieńców stawia na licze (wyrównuje siłę frakcji między poziomami)
-const LICH_AI = { medium: 1, hard: 1, max: 1, maxSave: 0.8 };
+const LICH_AI = { hard: 1, max: 1, maxSave: 0.8 };
+// Średni poziom: udział strzelców w zakupach, dystans strzelców, obrona z terenu i marsz Elfów przez las (słabiej niż na trudnym)
+const MED_AI = { archers: { human: 0.2, elf: 0.6, undead: 0.7, demon: 0.4 }, threat: 0.7, range: 4, cover: 0.7, wood: 0.6,
+  save: { human: 0, elf: 1, undead: 1, demon: 1 }, saveCities: 1, humanCity: 8 }; // odkładanie na inżyniera, dopóki frakcja ma jeden zamek
+const HARD_AI = { archers: 0, mid: 1, near: 5, shy: true, tactics: 0.5 }; // tactics: w jakiej części tur trudny poziom planuje jak maksymalny
 function aiRecruitUnits(fId) {
   if (merchantOpen(fId) && gold[fId] >= mercPrice(fId) && (difficulty !== 'easy' || Math.random() < 0.4)) {
     const c = cities.find(x => x.owner === fId && getFreeSpotForCity(x));
     if (c) hireMerc(c);
   }
   for (const city of cities.filter(c => c.owner === fId && !c.queue)) {
+    if (aiSavesForEngineer(fId, city)) continue;
     if (aiWantsEngineer(fId, city)) { recruitUnitInCity(city, 4); continue; }
     const can = [0, 1, 2, 3].filter(i => gold[fId] >= UNIT_COSTS_MAP[FACTIONS[fId].units[i]]);
     if (!can.length) return;
@@ -2044,9 +2052,10 @@ function aiRecruitUnits(fId) {
       else if (difficulty === 'max' && fId === 'undead' && can.includes(1) && Math.random() < LICH_AI.maxSave) tier = 1;
       else if (can.includes(3)) tier = 3;
       else if (army < 4) tier = can[can.length - 1];
-      else if (can.includes(2) && Math.random() < 0.4) tier = 2;
+      else if (difficulty === 'hard' && can.includes(1) && Math.random() < HARD_AI.archers) tier = 1;
+      else if (can.includes(2) && Math.random() < (difficulty === 'hard' ? HARD_AI.mid : 0.4)) tier = 2;
       else continue; // oszczędza na najlepszą jednostkę
-    } else tier = fId === 'undead' && can.includes(1) && Math.random() < LICH_AI.medium ? 1 : can[can.length - 1];
+    } else tier = can.includes(1) && Math.random() < Math.max(MED_AI.archers[fId], threat ? MED_AI.threat : 0) ? 1 : can[can.length - 1];
     recruitUnitInCity(city, tier);
   }
 }
@@ -2080,6 +2089,16 @@ function aiWorkSpot(fId, from, self) {
   }
   return null;
 }
+// Ludzie zaczynają z inżynierem, więc na średnim poziomie odkładają tylko pozostałe frakcje
+function aiSavesForEngineer(fId, city) {
+  if (difficulty !== 'medium' || Math.random() > MED_AI.save[fId]) return false;
+  const own = units.filter(u => u.faction === fId), cost = UNIT_COSTS_MAP[fId + '_engineer'];
+  if (own.length < AI_ENG.army + 1 || own.some(isEngineer) || cities.filter(c => c.owner === fId).length > MED_AI.saveCities) return false;
+  if (enemiesOf(fId).some(u => cityDist(city, u.q, u.r) <= 4) || !aiCastleSpot(fId, city)) return false;
+  if (gold[fId] < cost) return true;
+  recruitUnitInCity(city, 4);
+  return true;
+}
 function aiWantsEngineer(fId, city) {
   if (difficulty === 'easy' || gold[fId] < UNIT_COSTS_MAP[fId + '_engineer'] || Math.random() > AI_ENG.chance[difficulty]) return false;
   const own = units.filter(u => u.faction === fId);
@@ -2093,7 +2112,8 @@ function aiEngineers(fId) {
     const foes = enemiesOf(fId), spots = [{ q: u.q, r: u.r }, ...[...reach(u)].map(k => { const [q, r] = k.split(',').map(Number); return { q, r }; })];
     const work = aiWorkSpot(fId, u, u), first = work && work.type === 'tower' && towers.filter(t => t.owner === fId).length < cities.filter(c => c.owner === fId).length * AI_ENG.towers && hexDist(work.q, work.r, u.q, u.r) <= 4;
     // Jedna wieża na zamek ma pierwszeństwo, potem nowe zamki, na końcu pozostałe budowle
-    const site = first ? null : aiCastleSpot(fId, u, u), goal = site ? { q: site.q, r: site.r, type: 'castle' } : work || cities.find(c => c.owner === fId);
+    const late = difficulty === 'medium' && fId === 'human' && day < MED_AI.humanCity;
+    const site = first || late ? null : aiCastleSpot(fId, u, u), goal = site ? { q: site.q, r: site.r, type: 'castle' } : work || cities.find(c => c.owner === fId);
     // Najpierw bezpieczeństwo, potem droga do celu
     const cost = p => (goal ? hexDist(p.q, p.r, goal.q, goal.r) : 0) + exposure(u, p, foes) * 6 - (foes.length && getCityAt(p.q, p.r) ? 0.5 : 0);
     const to = spots.sort((a, b) => cost(a) - cost(b))[0];
@@ -2167,7 +2187,7 @@ function maxTactics(fId) {
             + (castle && castle.owner !== fId ? MAX_AI.castle * (0.3 + kill) : 0)
             + (own().some(c => cityDist(c, e.q, e.r) <= 2) ? MAX_AI.defend : 0)
             + (crown && onSiteHex(crown, e) ? MAX_AI.crown * (0.4 + kill) * (1 + crown.count) : 0)
-            + (e.build ? 15 : 0) + (u.type === 'lich_archer' ? kill * MAX_AI.lich : 0);
+            + (e.build ? 15 : 0) + (u.type === 'lich_archer' && hexDist(p.q, p.r, e.q, e.r) <= RAISE_RANGE ? kill * MAX_AI.lich : 0);
           if (!best || score > best.score) best = { u, p, e, guard, score };
         }
       }
@@ -2184,7 +2204,7 @@ function maxTactics(fId) {
 const AI_GOALS = { mine: 2, crown: -4, rival: 8 };
 function runAITurn(fId) {
   aiRecruitUnits(fId);
-  const max = difficulty === 'max', easy = difficulty === 'easy', hard = max || difficulty === 'hard';
+  const hard = difficulty === 'hard' || difficulty === 'max', easy = difficulty === 'easy', max = difficulty === 'max' || (hard && Math.random() < HARD_AI.tactics);
   if (max) maxTactics(fId);
   if (gameOver) return;
   aiEngineers(fId);
@@ -2208,12 +2228,15 @@ function runAITurn(fId) {
       const dmg = Math.max(2, attackAt(u, p.q, p.r) + 5.5 - defenseOf(e));
       let score = dmg + (dmg >= e.hp ? 30 : 0) + e.atk * 0.5;
       if (hard) score += hexDef(fId, p.q, p.r) + (d > 1 ? 6 : 0) + (e.maxHp - e.hp) * 0.3 + (getCityAt(e.q, e.r) ? 10 : 0) - towerThreat(fId, p.q, p.r).length * 4;
+      else if (!easy) score += hexDef(fId, p.q, p.r) * MED_AI.cover + (d > 1 && e.range === 1 ? MED_AI.range : 0);
+      // Licz dobija z bliska, żeby zyskać szkielet
+      if (!easy && u.type === 'lich_archer' && d <= RAISE_RANGE && dmg >= e.hp) score += 10;
       if (!easy && crown && onSiteHex(crown, e)) score += 6 + crown.count * 6;
       if (easy) score = Math.random();
       if (!best || score > best.score) best = { p, e, score };
     }
     const weak = u.hp < u.maxHp * retreat;
-    if (best && !max && !(easy && Math.random() < 0.4) && !(weak && hard && best.e.hp > u.atk)) {
+    if (best && !max && !(easy && Math.random() < 0.4) && !(weak && hard && HARD_AI.shy && best.e.hp > u.atk)) {
       u.q = best.p.q; u.r = best.p.r; u.fortified = false;
       captureCityIfPresent(u);
       u.holds = !!guard || onCrown; // załoga ostatniego zamku nie wychodzi za pokonanym wrogiem
@@ -2252,11 +2275,11 @@ function runAITurn(fId) {
       } else if (free(x) && x.type !== 'temple' && x.owner !== fId) goals.push({ q: x.q, r: x.r, w: AI_GOALS[x.type] });
     }
     if (!easy) for (const t of towers) if (t.owner !== fId && free(t) && canSee(fId, t.q, t.r)) goals.push({ q: t.q, r: t.r, w: 0 });
-    if (hard) goals = goals.concat(foes.filter(e => hexDist(u.q, u.r, e.q, e.r) <= 5).map(e => ({ q: e.q, r: e.r, w: 0 })));
+    if (hard) goals = goals.concat(foes.filter(e => hexDist(u.q, u.r, e.q, e.r) <= (max ? 5 : HARD_AI.near)).map(e => ({ q: e.q, r: e.r, w: 0 })));
     if (!goals.length) goals = foes.map(e => ({ q: e.q, r: e.r, w: 0 }));
     const goal = goals.sort((a, b) => (hexDist(u.q, u.r, a.q, a.r) - a.w) - (hexDist(u.q, u.r, b.q, b.r) - b.w))[0];
     if (!goal || (easy && Math.random() < 0.3)) continue;
-    const value = p => hexDist(p.q, p.r, goal.q, goal.r) + (max ? exposure(u, p, foes) * MAX_AI.march : 0) + (getFireAt(p.q, p.r) && fId !== 'demon' ? 0.6 : 0) + (easy || max ? 0 : towerThreat(fId, p.q, p.r).length * 0.8) - (easy ? 0 : bonus(p) * 0.2 + hexDef(fId, p.q, p.r) * 0.15);
+    const value = p => hexDist(p.q, p.r, goal.q, goal.r) + (max ? exposure(u, p, foes) * MAX_AI.march : 0) + (getFireAt(p.q, p.r) && fId !== 'demon' ? 0.6 : 0) + (easy || max ? 0 : towerThreat(fId, p.q, p.r).length * 0.8) - (easy ? 0 : bonus(p) * 0.2 + hexDef(fId, p.q, p.r) * 0.15 + (!hard && fId === 'elf' && ELF_FOREST.has(tileAt(p.q, p.r).terrain) ? MED_AI.wood : 0));
     const to = spots.sort((a, b) => value(a) - value(b))[0];
     u.q = to.q; u.r = to.r; u.moved = true; u.fortified = false;
     captureCityIfPresent(u);
@@ -2345,9 +2368,19 @@ function endTurn(fromAI) {
 // ---------- Nowy dzień i losowe wydarzenia ----------
 function startDay() {
   fires.forEach(f => f.days--);
+  const burnt = fires.filter(f => f.days <= 0 && f.demon).filter(f => scorch(f.q, f.r));
   fires = fires.filter(f => f.days > 0);
+  if (burnt.length) logMsg(`🌋 Ogień Demonów wygasł i zostawił wulkan (pola: ${burnt.length}).`, 'demon', ...burnt);
   history.push(FACTION_ORDER.map(armyValue));
   if (eventsOn && day >= EVENT_FROM_DAY && Math.random() < EVENT_CHANCE) randomEvent();
+}
+// Wypalone pole staje się wulkanem na stałe; zamki i miejsca (kopalnia, świątynia, Korona) się nie zmieniają
+function scorch(q, r) {
+  const t = tileAt(q, r);
+  if (!t || t.terrain === 'volcano' || getCityAt(q, r) || getSiteAt(q, r)) return false;
+  t.terrain = 'volcano';
+  lava.add(key(q, r));
+  return true;
 }
 function hurtOn(test, dmg, immune) {
   let n = 0;
@@ -2493,7 +2526,7 @@ function updateUI() {
     const rules = [who && `${FACTIONS[who].name}: +${TERRAIN_ATK_BONUS} do ataku`, TERRAIN_DEF[t.terrain] && `Atakowany oddział: ${signed(TERRAIN_DEF[t.terrain])} do obrony`, t.terrain === 'broadleaf' && `Elfy: +${ELF_WOOD_DEF} do obrony`, ELF_FOREST.has(t.terrain) && 'Elfy: +1 ruchu na starcie tury, łucznicy i zwiadowcy ukryci we mgle, inżynier buduje wieżę i fortyfikację w 1 turę'].filter(Boolean);
     sel.innerHTML = `<div class="parch"><strong class="big">${TERRAINS[t.terrain].name}</strong><hr><div>${rules.join('<br>') || 'Bez bonusów'}</div>`
       + (site ? `<hr><div><strong>${SITE_INFO[site.type].icon} ${SITE_INFO[site.type].name}</strong>: ${SITE_INFO[site.type].text()}.${site.type === 'temple' ? '' : `<br>Właściciel: ${site.owner ? `<strong style="color:var(--${site.owner}-ink)">${FACTIONS[site.owner].name}</strong>${site.type === 'crown' ? ` (${site.count}/${crownTurns()})` : ''}` : 'nikt'}`}</div>` : '')
-      + (fire ? `<div class="hl">🔥 Pole płonie jeszcze ${fire.days === 1 ? '1 dzień' : Math.min(fire.days, FIRE_DAYS) + ' dni'}: -${FIRE_DMG} HP</div>` : '')
+      + (fire ? `<div class="hl">🔥 Pole płonie jeszcze ${fire.days === 1 ? '1 dzień' : Math.min(fire.days, FIRE_DAYS) + ' dni'}: -${FIRE_DMG} HP${fire.demon && t.terrain !== 'volcano' && !site && !getCityAt(t.q, t.r) ? '. Potem stanie się wulkanem' : ''}</div>` : '')
       + (f && (viewerSees(t.q, t.r) || f.owner === viewer()) ? `<div>🧱 Fortyfikacja (<span style="color:var(--${f.owner}-ink)">${FACTIONS[f.owner].name}</span>): +${FORT_DEF} do obrony</div>` : '')
       + (tw && (viewerSees(t.q, t.r) || tw.owner === viewer()) ? `<div>🗼 Wieża obserwacyjna (<span style="color:var(--${tw.owner}-ink)">${FACTIONS[tw.owner].name}</span>): +${TOWER_DEF} do obrony, odsłania heksy wokół, na początku tury właściciela razi wrogów obok (${towerAtk(tw.owner)}+k10)</div>` : '') + '</div>';
   } else {
@@ -2660,6 +2693,18 @@ function drawBoard() {
     }
     ctx.clip();
     ctx.drawImage(img, p.x - HEX_R * 2.5, p.y - hh * 4.0 - hh, HEX_R * 5, hh * 8);
+    ctx.restore();
+  }
+  // Wypalone pola: heks wycięty z grafiki wulkanu, stale ten sam dla danego pola
+  const art = BLOCK_IMGS.volcano, hh = HEX_R * SQRT3 / 2;
+  if (lava.size && art.complete && art.naturalWidth) for (const k of lava) {
+    const { q, r } = tiles.get(k), p = hexToPixel(q, r);
+    if (!onScreen(p, HEX_R)) continue;
+    const o = hexToPixel(...BLOCK_HEXES[Math.abs(q * 7 + r * 13) % BLOCK_HEXES.length]);
+    ctx.save();
+    drawHexPath(ctx, p.x, p.y, HEX_R + 0.4);
+    ctx.clip();
+    ctx.drawImage(art, p.x - o.x - HEX_R * 2.5, p.y - o.y - hh * 5, HEX_R * 5, hh * 8);
     ctx.restore();
   }
   // Wspólna siatka na całej planszy
@@ -3514,6 +3559,7 @@ function tipHtml(e) {
   }
   const f = forecast(u, e, spot.q, spot.r);
   return h + '<hr>' + note + row('Obrażenia', f.min === f.max ? f.min : `${f.min}–${f.max}`) + row('Szansa zabicia', pct(f.kill), f.kill >= 0.5 ? 'good' : '')
+    + (u.type === 'lich_archer' ? (hexDist(spot.q, spot.r, e.q, e.r) <= RAISE_RANGE ? row('💀 Szkielet po zabiciu', 'tak', 'good') : row('💀 Szkielet po zabiciu', 'nie, za daleko')) : '')
     + (f.counter ? row('Kontratak', f.backMin === f.backMax ? f.backMin : `${f.backMin}–${f.backMax}`) + row('Ryzyko śmierci', pct(f.die), f.die > 0 ? 'bad' : 'good') : row('Kontratak', 'brak', 'good'));
 }
 canvas.addEventListener('pointermove', e => {
@@ -3574,7 +3620,7 @@ const inGame = () => document.getElementById('startScreen').style.display === 'n
 const canSave = () => inGame() && !gameOver && !passPending && !isAI(FACTION_ORDER[currentFactionIdx]);
 function serialize() {
   return { v: 1, savedAt: Date.now(), boardSize, rect, gameMode, difficulty, picks, humans: [...humans], playerFaction, currentFactionIdx, day, gold, units, cities, forts, towers,
-    sites, fires, blocks, unitIdCounter, fogOn, eventsOn, merchant, stats, history, topKiller, logEntries, lastHuman };
+    sites, fires, lava: [...lava], blocks, unitIdCounter, fogOn, eventsOn, merchant, stats, history, topKiller, logEntries, lastHuman };
 }
 let autosaveTimer = 0;
 function queueAutosave() {
@@ -3606,6 +3652,8 @@ function loadState(data) {
   sites.forEach(x => { if (x.type === 'temple') x.owner = null; });
   humans = new Set(d.humans);
   layTiles();
+  lava = new Set((Array.isArray(d.lava) ? d.lava : []).filter(k => tiles.has(k)));
+  lava.forEach(k => { tiles.get(k).terrain = 'volcano'; });
   const oldCrown = crownSite();
   if (oldCrown && !oldCrown.area) {
     oldCrown.area = triplesAt(oldCrown.q, oldCrown.r).find(t => t.every(h => (h.q === oldCrown.q && h.r === oldCrown.r)
@@ -3690,7 +3738,7 @@ function openRules() {
     ['Tereny', `<table>${terr}</table>`],
     ['Miejsca i dochód', `<ul><li><strong>🏰 Zamek:</strong> +${GOLD_PER_CITY} złota co turę, produkuje oddziały.</li><li><strong>${SITE_INFO.mine.icon} Kopalnia:</strong> ${SITE_INFO.mine.text()}. Wystarczy wejść na pole, potem można odejść.</li><li><strong>${SITE_INFO.temple.icon} Świątynia:</strong> ${SITE_INFO.temple.text()}.</li><li>Na tych miejscach nie można budować.</li></ul>`],
     ['Budowy', `<ul><li><strong>🔨 Inżynier:</strong> jako jedyny zakłada zamki, buduje fortyfikacje i wieże. Powstaje w zamku w 1 turę, w walce jest bardzo słaby. Ludzie zaczynają grę z jednym inżynierem.</li><li><strong>🛡️ Mała plansza:</strong> przez pierwsze ${SHIELD_DAYS} dni do cudzego zamku nie można wejść ani go zdobyć. Załogę można atakować.</li><li><strong>Zamek (B):</strong> 7 heksów (środek i sześć wokół), mieści najwyżej ${CITY_CAP} oddziały, ${CASTLE_TURNS} tury. Inżynier po zbudowaniu łączy się z załogą. Między zamkami musi być co najmniej ${CASTLE_GAP} wolny heks.</li><li><strong>Fortyfikacja (F):</strong> za darmo (${buildTurnsText(FORT_TURNS)}), +${FORT_DEF} do obrony, zostaje na stałe.</li><li><strong>🗼 Wieża obserwacyjna (T):</strong> za darmo (${buildTurnsText(TOWER_TURNS)}). Odsłania otaczające ją heksy także bez załogi i daje +${TOWER_DEF} do obrony stojącemu na niej oddziałowi. Sumuje się z terenem i fortyfikacją na tym samym polu. Na początku tury właściciela razi wszystkie wrogie oddziały na sąsiednich polach, także bez załogi: atak jak strzelcy frakcji (${FACTION_ORDER.map(f => `${FACTIONS[f].name} ${towerAtk(f)}`).join(', ')}) + k10 − obrona, najmniej 2, bez kontrataku. Każda frakcja ma własną wieżę; przejęta zmienia wygląd na wieżę nowego właściciela.</li><li>Budujący nie może się ruszać. Jeśli zginie, budowa przepada.</li><li>Zamek pada, gdy wróg stoi w nim, a nie ma obrońców. Zdobyte budowle można przejąć albo zniszczyć.</li><li>W zamku mieszczą się 3 oddziały i nie można się tam okopać.</li></ul>`],
-    ['Jednostki', `<table><tr><th>Jednostka</th><th class="n">Atak</th><th class="n">Życie</th><th class="n">Obrona</th><th class="n">Zasięg</th><th class="n">Ruch</th><th class="n">Złoto</th><th class="n">Tury</th><th>Zdolność</th></tr>${unitRows}</table><p>🔥 Podpalone pole płonie ${FIRE_DAYS} dni i zabiera ${FIRE_DMG} HP na początku tury (nie zabija, demonom nie szkodzi). Każdy oddział Demonów może zamiast ataku podpalić (P) dowolne pole do ${IGNITE_RANGE} pól od siebie, także puste.</p>`],
+    ['Jednostki', `<table><tr><th>Jednostka</th><th class="n">Atak</th><th class="n">Życie</th><th class="n">Obrona</th><th class="n">Zasięg</th><th class="n">Ruch</th><th class="n">Złoto</th><th class="n">Tury</th><th>Zdolność</th></tr>${unitRows}</table><p>🔥 Podpalone pole płonie ${FIRE_DAYS} dni i zabiera ${FIRE_DMG} HP na początku tury (nie zabija, demonom nie szkodzi). Każdy oddział Demonów może zamiast ataku podpalić (P) dowolne pole do ${IGNITE_RANGE} pól od siebie, także puste. 🌋 Gdy ogień Demonów wygaśnie, pole na stałe staje się wulkanem (Demony: +${TERRAIN_ATK_BONUS} do ataku) i traci dawne bonusy terenu. Zamki, kopalnie, świątynie i Korona się nie zmieniają.</p>`],
     ['Mgła i wydarzenia', `<ul><li><strong>Mgła wojny:</strong> wrogie oddziały, fortyfikacje i wieże widać tylko na odległość ruchu Twoich oddziałów oraz na heksach otaczających Twoje zamki, kopalnie i wieże. Położenie zamków, kopalni, świątyń i Korony znasz zawsze. AI też widzi tylko tyle.</li><li><strong>🌲 Ukryte elfy:</strong> Elfa łucznika i Elfa zwiadowcę stojących w lesie widać dopiero z sąsiedniego pola, także z zamku, kopalni i wieży. Kto spróbuje wejść na ich pole, zatrzyma się obok i ich odkryje.</li><li><strong>🌋 Wybuch wulkanu:</strong> −${ERUPTION_DMG} HP na jednym wulkanie, część pól płonie.</li><li><strong>☣️ Zaraza:</strong> −${PLAGUE_DMG} HP na bagnach, ożywieńcy są odporni.</li><li><strong>🐪 Kupiec:</strong> przez jeden dzień każda frakcja może od razu nająć jeden oddział za ${Math.round(MERC_PRICE * 100)}% ceny.</li><li>Wydarzenia zdarzają się od ${EVENT_FROM_DAY}. dnia i nikogo nie zabijają. Mgłę, wydarzenia i Koronę można wyłączyć na ekranie startowym.</li></ul>`],
     ['Dotyk', '<ul><li>Dotknięcie: wybór oddziału, ruch, atak. Wroga dotknij raz, żeby zobaczyć prognozę, i drugi raz, żeby zaatakować.</li><li>Przeciągnięcie palcem przesuwa mapę, dwa palce przybliżają i oddalają.</li><li>Pasek z nazwą oddziału, zamku lub pola na dole rozwija i zwija opis, a przycisk ze strzałką chowa i pokazuje opcje.</li><li>Gdy w Twoim zamku stoi oddział, po dotknięciu wybierasz miniaturę zamku (rekrutacja) albo oddziału.</li><li>Menu ☰: zapis, zasady, dźwięk, minimapa i dziennik.</li></ul>'],
     ['Skróty', '<p>Spacja: koniec tury • Z: cofnij ruch • E: okop się • F: fortyfikacja • T: wieża • P: podpal pole • B: zamek • H: zasady • WASD lub przeciąganie: mapa • kółko: zoom</p>']
